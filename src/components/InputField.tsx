@@ -1,0 +1,20 @@
+import React from 'react'
+import { Todo } from '../App'
+
+interface props{
+    todo:string,
+    settodo:React.Dispatch<React.SetStateAction<string>>
+    todos: Todo[],
+    settodos:React.Dispatch<React.SetStateAction<Todo[]>>
+}
+export const InputField = ({todo, settodo, todos, settodos}:props) => {
+  const handleadd = ()=>{
+    settodos([...todos, {id:Math.random(), todo}])
+  }
+    return (
+    <div className='input'>
+        <input type="text" placeholder='add task' onChange={(e) => settodo(e.target.value)} />
+        <button onClick={() => handleadd()}>Add</button>
+    </div>
+  )
+}
